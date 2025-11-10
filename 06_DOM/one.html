@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Learning</title>
+    <style>
+        .bg-black{
+            background-color: #212121;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-black">
+        <h1 id="title" class="heading">DOM learning on Chai aur code <span style="display: none;">test text</span></h1>
+        <p>Lorem ipsum dolor sit amet.</p>
+        <ul>
+            <li class="list-item">one</li>
+            <li class="list-item">two</li>
+            <li class="list-item">three</li>
+        </ul>
+    </div>
+</body>
+</html>
+
+
+
+
+<!-- things to do in DOM -->
+<!-- we can use id by: -->
+<!-- example: -->
+<!-- document.getElementById('title'):: by this we will get other info under this like id, class and what other things are written under this -->
+<!--documnet.getElementById('title').id  ::aese bss jo id ki value hai jaise isme title vhi milega  -->
+<!-- document.getElementById('title').class  ::aese class ka name nhi milega -->
+<!-- document.getElementById('title').className :: aese hi class ka name milega -->
+
+<!-- we can also use attribute get differnent things: -->
+<!-- document.getElementById('title').getAttribute('class'):: aese mil jayegi hme class ka name  -->
+
+<!-- hum class change krke set bhi kr skte hai: -->
+<!-- document.getElementById('title').setAttribute('class' , 'test heading'): aese class ki value 'heading' se 'test heading' ho jayegi  -->
+
+<!-- hum kisi ki value bhi store kr skte hai kisi const me uske further use ke liye: -->
+<!-- const title=document.getElementById('title') : ab hum seedhe title use kr skte hai -->
+ <!-- now, we can insert elements in title only: -->
+<!-- title.style.backgroundColor='green' : aese bg ka color green ho jayega  -->
+
+
+<!-- padding bhi add kr skte hai:  -->
+<!-- title.style.padding="15px"  -->
+
+<!-- content bhi add kr skte hai: -->
+<!-- text content:  -->
+<!-- title.innerHTML   ,  title.textContent   ,  title.innerText : ye teeno same values dengi pr inme difference hai:   -->
+<!--  agr ab isme span tag and usme style  add krne ke baad hum aage likhenge 'title.innerText" toh hme bss vhi values dikkhengi jo hide nhi hai jaise jo span me values hai vo nhi dikhengi kyuki unka display none hai -->
+<!-- agr ab isme span tag and style add krne ke baad hum:"title.textContent"   toh hme jo diplay none kr rakha hai toh vo hidden part bhi dikhega-->
+<!-- or agr hum "title.innerHTML" likhenge toh hme isme jo iska inner HTML hai vo bhi milega jaise isme:" 'DOM learning on chai aur code <span style=display:none;>test text </span>" ye milega hme fer  -->
+
+<!-- more query selector -->
+<!-- document.querySelector('h2'): here we will get only the first one h2   -->
+<!--document.quesrySelector('#title'): here title is the id ,so by this we can also selct our id  -->
+<!-- document.querySelector('.heading'): here heading is the class so by this we can select the class  -->
+<!-- document.quesrySelctor('input[type="password"]') :: we can also select input if we had one  -->
+
+<!-- i can also make changes in list: -->
+<!-- document.quesrySelector('ul') : by this we will get the ul here  -->
+<!-- we can also put values in const like:  -->
+<!-- const myul= document.querySelector('ul'):now we can change the style using myul  -->
+<!-- myul.querySelector('li'): we get the list here   -->
+<!-- const turnGreen = myul.querySelector('li'):  here we get can now change the style using turnGreen -->
+<!-- turnGreen.style.backgroundColor = "green" : by this the color of list is changed to green -->
+<!-- turnGreen.innerText ="five": here by this we can the value in list  -->
+<!-- *query selector ek hi value deta hai isley or bhi selector hai : -->
+
+<!-- another selector: -->
+<!-- document.querySelectorAll('li'): by this we will get all list  -->
+<!-- const tempLiList = document.querySelectorAll('li')  -->
+<!-- tempLiList:it is a node list   -->
+<!-- tempLiList.style.Color='green' : this will not work  -->
+<!-- tempLiList[0].style.color='green': this will work and color will be turned to green   -->
+<!-- tempLiList.forEach(function (l){
+    l.style.backgroundColor='green'
+})  :: this will change the color of whole list to green-->
+
+<!-- document.getElementByclassName('list-item') : iska mtlb hai ki mujhe aese saare elements laake do jiski class list-item ho  -->
+<!-- const tempClassList = document.getElementByClassName('list-item')   now we can change the style-- -->
+ <!-- tempClassList.forEach(function(li){
+    console.log(li)
+ }) : this will not work as we have to convert this Html collection like: -->
+  <!--Array.from(tempClassList) :now we will get every thing and converted this: -->
+ <!-- const myConvertedArray = Array.from(tempClassList)  -->
+  <!--myConvertedArray.forEach(function(li){
+  li.style.color='orange'}): now color will change into orange   -->
+
+
+

@@ -1,0 +1,135 @@
+ *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+ }
+ body{
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background-image: url("images/clouds.jpg");
+    background-repeat: no-repeat;
+    background-size:cover;
+    background-position: center;
+ }
+ .heading{
+    width: 300px;
+    height: auto;
+    /* height: 300px; */
+    background: linear-gradient(to bottom,grey,white);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 20px;
+    border: 1px solid rgba(255,255,255,0.3);
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+ }
+ .topHeading button:hover{
+    background: #fff;
+    transform: scale(1.1);
+    transition: 0.2s;
+ }
+ .heading .topHeading input{
+    margin: 10px;
+    padding: 2px;
+ }
+ .heading .topHeading button{
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    margin-left: 29px;
+ }
+ .heading .bottom{
+    margin-top: 70px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+ }
+.weather{
+    text-align: center;
+
+}
+.weather img{
+    width: 60%;
+    margin-top: 30px;
+    mix-blend-mode: darken;
+}
+.weather .temperature{
+    position:relative;
+  margin-top: 30px;
+  margin-left:-16px;
+}
+.weather .temperature span{
+    position: absolute;
+    margin-left: 4px;
+
+}
+.weather .description{
+    text-transform: capitalize;
+    
+}
+.weatherDetails{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+    padding: 0 20px;
+}
+.weatherDetails .humidity, .weatherDetails .wind{
+    display: flex;
+    align-items: center;
+    width: 50%;
+    height: 100px;
+
+}
+.weatherDetails .humidity{
+    justify-content: flex-start;
+}
+.weatherDetails .wind{
+    justify-content: flex-end;
+}
+.weatherDetails i{
+    margin-right: 16px;
+    margin-top: 6px;
+}
+.weather,.weatherDetails{
+    scale: 0;
+    opacity: 0;
+    transition: all 0.5s ease-in-out;
+}
+.fadeIn{
+    animation: 0.5s fadeIn forwards;
+    animation-delay: 0.5s;
+}
+@keyframes fadeIn{
+    from{
+        scale:0;
+        opacity:0;
+    }
+    to{
+       scale:1;
+       opacity:1;
+    }
+}
+.temperature{
+    font-size: 50px;
+    font-weight:700;
+}
+.loader {
+    width: 40px;
+    height: 40px;
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 20px auto;
+    display: none;  /* hidden by default */
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

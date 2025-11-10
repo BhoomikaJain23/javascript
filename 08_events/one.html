@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>html Events</title>
+</head>
+<body style="background-color: #414141; color: aliceblue;">
+   <h2>Amazing image</h2>  
+   <div>
+    <ul id="images">
+        <li><img width="200px" id="photoshop" src="https://images.pexels.com/photos/34036546/pexels-photo-34036546.jpeg" 
+            alt="photoshop"></li>
+        <li><img width="200px" id="japan" src="https://images.pexels.com/photos/15721596/pexels-photo-15721596.jpeg"
+             alt=""></li>   
+        <li><img  width="200px" id="river" src="https://images.pexels.com/photos/2438/nature-forest-waves-trees.jpg"
+            alt=""></li>  
+        <li><img width="200px" id="owl" src="https://images.pexels.com/photos/1526404/pexels-photo-1526404.jpeg"
+             alt=""></li>
+        <li><img width="200px" id="prayer" src="https://images.pexels.com/photos/5199759/pexels-photo-5199759.jpeg" 
+            alt=""></li> 
+        <li><a style="color: aliceblue;" href="https://google.com" id="google">Google</a>
+        </li>                
+    </ul>
+   </div>
+</body>
+<script>
+    //js ke andr jitne bhi events hai vo sequentiallly hi run krte hai
+
+    //methods:
+    //1.attachEvent()
+  //2.jQuery-on
+    //3.//document.getElementById('owl').onclick=function(){
+      //  alert("owl clicked")
+    //}//ye bhi prblm dene wala method  hai thoda kyuki ye faetures km deta hai
+    // 4.document.getElementById('owl').addEventListener('click',function(){
+    //     alert(" owl clicked again")
+    // })
+    //  document.getElementById('owl').addEventListener('click',function(e){
+    //     console.log(e)
+    // },false)
+
+    //what we have to learn:type,timestamp,defaultPrevented
+    //target,toElement,srcElement,currentTarget,
+    //clientX,clientY,screenX,screenY
+    //altKey,ctrlKey,shiftkey,keyCode
+
+    // document.getElementById('images').addEventListener('click',function(e){
+    //     console.log("clicked inside the ul");
+    // },false)//ye jb hoga jb ul me cloick krenge 
+
+    // document.getElementById('owl').addEventListener('click',function(e){
+    //     console.log("owl clicked");
+    //     e.stopPropagation();
+    // },false)// ye jb hoga jb specific owl  pr ckick krenge
+
+    //ab agr owl pr click kra toh vo toh dono event ke andr aa rha hai toh phele konsa print hoga?:
+    //owl pr click krne pr phel 'owl clicked' ye print hoga fer event bubbling hogi uper ki tarag or event propogate hote hue 
+    //"clicked inside the ul" ye print hoga
+    //ye stop krne ke liye hum e.stoppropogation() use krte hai
+  
+//   document.getElementById('google').addEventListener
+//   ('click',function(e){
+//     e.preventDefault()//to stop opening google page
+//     e.stopPropagation() Node mtlb li aa jayega console me a jayrga
+//},false)
+
+
+   document.querySelector('#images').addEventListener('click',function(e){
+  console.log(e.target.tagName);
+  if(e.target.tagName==='IMG'){
+    console.log(e.target.id)
+    let removeIt=e.target.parentNode
+    //use this methos by using if and tag name
+    removeIt.remove()
+    //or use this by not using if and use parentNode in place of tagName
+    //removeIt.parentNode.removeChild(removeIt)
+  }
+   }) 
+    
+</script>
+</html>

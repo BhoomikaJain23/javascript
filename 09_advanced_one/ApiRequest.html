@@ -1,0 +1,40 @@
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+ </head>
+ <body style="background-color: #212121;">
+    <!-- if value is 0 means state is unsent means client has been created.open() not called yet -->
+     <!-- if value is 1 means the state is opened means open() has been called -->
+      <!--if value is 2 means state is headers_received means send() has been called, and headers and status are available  -->
+      <!-- if value is 3 means the state is loading means downloading;responseText holds partial data -->
+       <!-- if value is 4 means the state is done means the operation is compelete -->
+
+
+ </body>
+ <script>
+    const requestUrl='https://api.github.com/users/hiteshchoudhary';
+    const xhr = new  XMLHttpRequest();
+     xhr.open('GET',requestUrl);
+    //if i want a continuous change
+    xhr.onreadystatechange=function(){
+        console.log(xhr.readyState);
+        if(xhr.readyState==4){
+
+            //console.log(this.responseText);//aese saari chije hitesh ki github ki hi show hongi
+
+            //if particular koi ek data chaiye toh aese krengi ki:
+            //const data =this.responseText;
+           // console.log(data.followers);//undefined aayega kyuki yeh string format me aaya hai
+
+           //ab isko shi aese krenge:
+           const data =JSON.parse(this.responseText);
+           console.log(data.followers);//ab followers ka data aa jayega
+        }
+    }
+    xhr.send()
+
+ </script>
+ </html>
